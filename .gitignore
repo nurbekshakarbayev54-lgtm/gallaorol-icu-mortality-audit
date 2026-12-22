@@ -1,0 +1,16 @@
+# Restrict tracked files to this aggregate analysis.
+*
+!/.gitignore
+!/README.md
+!/README.txt
+!/requirements.txt
+!/audit_aggregate.json
+!/input_checks.json
+!/history.json
+!/verify_aggregates.py
+!/verify_audit.py
+!/history.py
+!/check_inputs.py
+!/render_figures.py
+!/ICU_Aggregate_Data.xlsx
+!/ICU_Aggregate_Analysis.zip

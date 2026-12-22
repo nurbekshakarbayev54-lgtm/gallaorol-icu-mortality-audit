@@ -1,0 +1,470 @@
+{
+  "sha256": "08a7ee27c0dd8373a146d3b5b547602ff6045d3a65c807affb7f9014260beecd",
+  "n": 879,
+  "profile_fields": 19,
+  "baseline": {
+    "n": 879,
+    "events": 213,
+    "observed": 0.24232081911262798,
+    "predicted": 0.16076714482366325,
+    "gap": 0.08155367428896472,
+    "auroc": 0.7491012138899463,
+    "brier": 0.16216331733772488
+  },
+  "predecessor": {
+    "sha256": "27ae45ad4bdd62e2e4e930d8c89bb9b2c0edfbec1de7a915ba84e8dccdb1d5d6",
+    "aligned": 879,
+    "same_per_column": {
+      "site_code": 879,
+      "age_icu": 878,
+      "sex_female": 878,
+      "heart_rate": 827,
+      "respiratory_rate": 825,
+      "spo2": 857,
+      "temperature": 835,
+      "systolic_bp": 824,
+      "heart_rate_observed_min": 878,
+      "heart_rate_entered_min": 878,
+      "respiratory_rate_observed_min": 878,
+      "respiratory_rate_entered_min": 878,
+      "spo2_observed_min": 878,
+      "spo2_entered_min": 878,
+      "temperature_observed_min": 878,
+      "temperature_entered_min": 878,
+      "systolic_bp_observed_min": 878,
+      "systolic_bp_entered_min": 878,
+      "index_first_icu_stay": 879,
+      "eligible_at_6h": 879,
+      "outcome_verified": 879,
+      "hospital_death": 879,
+      "model_risk_pct": 822,
+      "model_sha256_prefix": 879,
+      "recorded_utc": 0,
+      "input_source": 879,
+      "record_status": 879,
+      "model_version": 879
+    },
+    "same_clinical_profile": 822,
+    "all_five_values_changed": 18,
+    "same_ten_offsets": 878,
+    "stats": {
+      "n": 879,
+      "events": 213,
+      "observed": 0.24232081911262798,
+      "predicted": 0.16054649692832762,
+      "gap": 0.08177432218430034,
+      "auroc": 0.7493761367000803,
+      "brier": 0.16218924768912849
+    }
+  },
+  "report": {
+    "sha256": "9048a575eb148fdfabb48367bce931430de4d7c19fe4f7fb5700383b5277e118",
+    "predecessor_digest_documented": true
+  },
+  "archived": {
+    "sha256": "926561499d4f67d0816585dda84f65bfa1ac65d09e74ee96835efd82835ebc4a",
+    "aligned": 879,
+    "same_per_column": {
+      "site_code": 879,
+      "age_icu": 878,
+      "sex_female": 878,
+      "heart_rate": 827,
+      "respiratory_rate": 825,
+      "spo2": 857,
+      "temperature": 835,
+      "systolic_bp": 824,
+      "heart_rate_observed_min": 878,
+      "heart_rate_entered_min": 878,
+      "respiratory_rate_observed_min": 878,
+      "respiratory_rate_entered_min": 878,
+      "spo2_observed_min": 878,
+      "spo2_entered_min": 878,
+      "temperature_observed_min": 878,
+      "temperature_entered_min": 878,
+      "systolic_bp_observed_min": 878,
+      "systolic_bp_entered_min": 878,
+      "index_first_icu_stay": 879,
+      "eligible_at_6h": 879,
+      "outcome_verified": 879,
+      "hospital_death": 879,
+      "model_risk_pct": 822,
+      "model_sha256_prefix": 0,
+      "recorded_utc": 0,
+      "input_source": 879,
+      "record_status": 879,
+      "model_version": 0
+    },
+    "same_clinical_profile": 822,
+    "all_five_values_changed": 18,
+    "same_ten_offsets": 878,
+    "stats": {
+      "n": 879,
+      "events": 213,
+      "observed": 0.24232081911262798,
+      "predicted": 0.16054649692832762,
+      "gap": 0.08177432218430034,
+      "auroc": 0.7493761367000803,
+      "brier": 0.16218924768912849
+    }
+  },
+  "alternate": {
+    "sha256": "df381aa7ee7e2acfb8c1f588a01bdf75a124d0d42ba77507034cf78f443512fc",
+    "aligned": 879,
+    "same_per_column": {
+      "site_code": 879,
+      "age_icu": 878,
+      "sex_female": 878,
+      "heart_rate": 0,
+      "respiratory_rate": 5,
+      "spo2": 2,
+      "temperature": 4,
+      "systolic_bp": 0,
+      "heart_rate_observed_min": 0,
+      "heart_rate_entered_min": 0,
+      "respiratory_rate_observed_min": 0,
+      "respiratory_rate_entered_min": 1,
+      "spo2_observed_min": 0,
+      "spo2_entered_min": 0,
+      "temperature_observed_min": 0,
+      "temperature_entered_min": 1,
+      "systolic_bp_observed_min": 2,
+      "systolic_bp_entered_min": 0,
+      "index_first_icu_stay": 879,
+      "eligible_at_6h": 879,
+      "outcome_verified": 879,
+      "hospital_death": 879,
+      "model_risk_pct": 0,
+      "model_sha256_prefix": 0,
+      "recorded_utc": 0,
+      "input_source": 879,
+      "record_status": 879,
+      "model_version": 0
+    },
+    "same_clinical_profile": 0,
+    "all_five_values_changed": 868,
+    "same_ten_offsets": 0,
+    "stats": {
+      "n": 879,
+      "events": 213,
+      "observed": 0.24232081911262798,
+      "predicted": 0.11368183503981798,
+      "gap": 0.12863898407281002,
+      "auroc": 0.5229031848750159,
+      "brier": 0.2089384486462654
+    }
+  },
+  "range_flags": {
+    "n": 39,
+    "counts": [
+      0,
+      0,
+      20,
+      2,
+      14,
+      4
+    ],
+    "retained": {
+      "n": 840,
+      "events": 197,
+      "observed": 0.23452380952380952,
+      "predicted": 0.14883267916666668,
+      "gap": 0.08569113035714285,
+      "auroc": 0.7431140513614006,
+      "brier": 0.16223717651573688,
+      "seed": 6705,
+      "ci": [
+        0.05845069692857143,
+        0.11295024120535709
+      ]
+    }
+  },
+  "invalid_sequence_count": 0,
+  "observed_after_entry_by_sign": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "batch_sizes": [
+    820,
+    56,
+    1,
+    1,
+    1
+  ],
+  "order_sensitivity": {
+    "n": 879,
+    "events": 213,
+    "observed": 0.24232081911262798,
+    "predicted": 0.16076714482366325,
+    "gap": 0.08155367428896472,
+    "auroc": 0.7491012138899463,
+    "brier": 0.16216331733772488,
+    "seed": 5013,
+    "ci": [
+      0.05557756143913538,
+      0.10737481405858929
+    ]
+  },
+  "order_sensitivity_recency": {
+    "5": {
+      "any": 867,
+      "all": 265
+    },
+    "15": {
+      "any": 869,
+      "all": 515
+    },
+    "30": {
+      "any": 871,
+      "all": 611
+    },
+    "60": {
+      "any": 874,
+      "all": 724
+    }
+  },
+  "oldest_minutes_quartiles": [
+    4.0,
+    12.0,
+    42.0
+  ],
+  "span_quartiles": [
+    3.0,
+    10.0,
+    39.0
+  ],
+  "recency": [
+    {
+      "window": 5,
+      "any": 867,
+      "all": 265,
+      "partial": 602,
+      "none": 12,
+      "older_by_sign": [
+        12,
+        54,
+        53,
+        70,
+        583
+      ],
+      "only_older": [
+        0,
+        11,
+        7,
+        11,
+        472
+      ],
+      "complete": {
+        "n": 265,
+        "events": 64,
+        "observed": 0.24150943396226415,
+        "predicted": 0.14776444867924526,
+        "gap": 0.09374498528301888,
+        "auroc": 0.7764303482587064,
+        "brier": 0.15661940659954532,
+        "seed": 5100,
+        "ci": [
+          0.04945183198113207,
+          0.139755620745283
+        ]
+      },
+      "older": {
+        "n": 614,
+        "events": 149,
+        "observed": 0.24267100977198697,
+        "predicted": 0.16637905765472313,
+        "gap": 0.07629195211726385,
+        "auroc": 0.7374900772172909,
+        "brier": 0.1645560475423138,
+        "seed": 5101,
+        "ci": [
+          0.04405860159609121,
+          0.10884197712947877
+        ]
+      }
+    },
+    {
+      "window": 15,
+      "any": 869,
+      "all": 515,
+      "partial": 354,
+      "none": 10,
+      "older_by_sign": [
+        10,
+        47,
+        43,
+        64,
+        296
+      ],
+      "only_older": [
+        0,
+        19,
+        17,
+        26,
+        238
+      ],
+      "complete": {
+        "n": 515,
+        "events": 126,
+        "observed": 0.2446601941747573,
+        "predicted": 0.15026156310679614,
+        "gap": 0.09439863106796118,
+        "auroc": 0.7390133431264536,
+        "brier": 0.16757447934093156,
+        "seed": 5102,
+        "ci": [
+          0.06096573317961166,
+          0.1296185147184466
+        ]
+      },
+      "older": {
+        "n": 364,
+        "events": 87,
+        "observed": 0.23901098901098902,
+        "predicted": 0.17563081126373625,
+        "gap": 0.06338017774725274,
+        "auroc": 0.7645960413295156,
+        "brier": 0.15450741505296817,
+        "seed": 5103,
+        "ci": [
+          0.022680844999999998,
+          0.10349938567994506
+        ]
+      }
+    },
+    {
+      "window": 30,
+      "any": 871,
+      "all": 611,
+      "partial": 260,
+      "none": 8,
+      "older_by_sign": [
+        8,
+        41,
+        35,
+        57,
+        197
+      ],
+      "only_older": [
+        0,
+        20,
+        16,
+        30,
+        157
+      ],
+      "complete": {
+        "n": 611,
+        "events": 148,
+        "observed": 0.24222585924713586,
+        "predicted": 0.15432079656301145,
+        "gap": 0.08790506268412437,
+        "auroc": 0.7445566516840816,
+        "brier": 0.1653995197144336,
+        "seed": 5104,
+        "ci": [
+          0.05725730213584289,
+          0.11973969754500814
+        ]
+      },
+      "older": {
+        "n": 268,
+        "events": 65,
+        "observed": 0.24253731343283583,
+        "predicted": 0.1754638567164179,
+        "gap": 0.06707345671641791,
+        "auroc": 0.7593785524820008,
+        "brier": 0.15478525893410913,
+        "seed": 5105,
+        "ci": [
+          0.02096856000932836,
+          0.11451443798507456
+        ]
+      }
+    },
+    {
+      "window": 60,
+      "any": 874,
+      "all": 724,
+      "partial": 150,
+      "none": 5,
+      "older_by_sign": [
+        5,
+        34,
+        20,
+        44,
+        88
+      ],
+      "only_older": [
+        0,
+        21,
+        11,
+        33,
+        69
+      ],
+      "complete": {
+        "n": 724,
+        "events": 169,
+        "observed": 0.23342541436464087,
+        "predicted": 0.15388756754143645,
+        "gap": 0.07953784682320442,
+        "auroc": 0.7456794072178687,
+        "brier": 0.1612852735170367,
+        "seed": 5106,
+        "ci": [
+          0.05144053365331492,
+          0.10881013448549723
+        ]
+      },
+      "older": {
+        "n": 155,
+        "events": 44,
+        "observed": 0.2838709677419355,
+        "predicted": 0.19290142838709676,
+        "gap": 0.0909695393548387,
+        "auroc": 0.7602375102375103,
+        "brier": 0.16626463170016514,
+        "seed": 5107,
+        "ci": [
+          0.028267369403225807,
+          0.15630621479032256
+        ]
+      }
+    }
+  ],
+  "contrast30": {
+    "gap_difference": 0.02083160596770646,
+    "seed": 5110,
+    "ci": [
+      -0.03511693031670615,
+      0.0763656374795112
+    ]
+  },
+  "comparator_digest": "ec8a6aa96cb930708fbba6eeddefa805d58a7152c1292448fa1baa768e678e0c",
+  "unmatched_recency": {
+    "n": 879,
+    "any5": 867,
+    "all5": 265
+  },
+  "ranges_and_before_360": {
+    "n": 649,
+    "events": 151,
+    "observed": 0.23266563944530047,
+    "predicted": 0.1477861466872111,
+    "gap": 0.08487949275808937,
+    "auroc": 0.7395941381419717,
+    "brier": 0.16184214727918073,
+    "seed": 5012,
+    "ci": [
+      0.05520773918335901,
+      0.11544042390215711
+    ]
+  },
+  "observed_minus_expected_count": 71.6856797,
+  "required_mean_overprediction": {
+    "100": 0.7168567969999999,
+    "250": 0.28674271879999996,
+    "500": 0.14337135939999998
+  }
+}
