@@ -14,3 +14,7 @@
 !/render_figures.py
 !/ICU_Aggregate_Data.xlsx
 !/ICU_Aggregate_Analysis.zip
+
+!/recency_audit.py
+!/recency_audit.json
+!/plot_recency.py

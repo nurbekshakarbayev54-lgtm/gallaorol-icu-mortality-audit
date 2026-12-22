@@ -17,7 +17,7 @@ analyses=H['analyses']
 # Fixed published labels and benchmark cells for this version of Tables 2, S5 and S8.
 labels=['All records', 'Exclude 16 time matches', 'Exclude 56 revised rows', 'Exclude all 57 rescored', 'All entries before 360', 'Within all ranges', 'Both criteria, excluding 56']
 M={1:[['Evaluation cohort', 'N / deaths', 'AUROC (95% CI)', 'AP (95% CI)', 'CI method', 'Units'], ['MIMIC internal', '12,605 / 1,275', '0.7414\n(0.7273–0.7547)', '0.2601\n(0.2369–0.2821)', 'Patient cluster', '9,729'], ['eICU internal', '18,686 / 1,509', '0.7666\n(0.7543–0.7770)', '0.2831\n(0.2597–0.3054)', 'Patient cluster', '15,823'], ['eICU, 42 sites', '26,183 / 2,140', '0.7716\n(0.7593–0.7826)', '0.3142\n(0.2596–0.3545)', 'Hospital cluster', '42'], ['Local audit', '879 / 213', '0.7491\n(0.7089–0.7863)', '0.5178\n(0.4496–0.5872)', 'Record bootstrap', '879']]}
-S={5:[['Predictor', 'MIMIC', 'Internal eICU', '42 eICU hospitals', 'Local'], ['Age at ICU (years)', '100.00', '100.00', '100.00', '100.00'], ['Female sex (binary)', '100.00', '99.96', '99.98', '100.00'], ['Heart rate (beats/min)', '98.21', '88.86', '92.36', '100.00'], ['Respiratory rate (/min)', '97.96', '86.35', '82.21', '100.00'], ['SpO₂ (%)', '98.01', '80.91', '79.36', '100.00'], ['Temperature (°C)', '90.29', '84.96', '84.75', '100.00'], ['Systolic BP (mmHg)', '80.02', '84.17', '83.85', '100.00']],8:[['Stratum'], ['Source 01'], ['Source 02'], ['18–39 years'], ['40–64 years'], ['65–79 years'], ['≥80 years'], ['Female'], ['Male']]}
+S={5:[['Predictor', 'MIMIC', 'Internal eICU', '42 eICU hospitals', 'Local'], ['Age at ICU (years)', '100.00', '100.00', '100.00', '100.00'], ['Female sex (binary)', '100.00', '99.96', '99.98', '100.00'], ['Heart rate (beats/min)', '98.21', '88.86', '92.36', '100.00'], ['Respiratory rate (/min)', '97.96', '86.35', '82.21', '100.00'], ['SpO₂ (%)', '98.01', '80.91', '79.36', '100.00'], ['Temperature (°C)', '90.29', '84.96', '84.75', '100.00'], ['Systolic BP (mmHg)', '80.02', '84.17', '83.85', '100.00']],8:[['Stratum'], ['Hospital 01'], ['Hospital 02'], ['18–39 years'], ['40–64 years'], ['65–79 years'], ['≥80 years'], ['Female'], ['Male']]}
 
 import matplotlib as mpl
 mpl.use('Agg')
@@ -123,14 +123,3 @@ for ax,n,k in zip(axs.flat,['Age (years)','Heart rate (beats/min)','Resp. rate (
  for i,(x,m,y) in enumerate(J['quartiles'][k][1:]):ax.errorbar(m,i,xerr=[[m-x],[y-m]],fmt='o',color=[B,O][i],capsize=4,lw=2)
  ax.margins(x=.15);ax.locator_params(axis='x',nbins=4)
 save('S12')
-F=plt.figure(figsize=(11,4.85));F.patch.set_facecolor('#f4f8fa')
-def tx(x,y,s,sz=12,c=D,w='normal'):F.text(x,y,s,fontsize=sz,color=c,weight=w,va='center')
-tx(.046,.91,'Hospital mortality at ICU hour six',22,D,'bold')
-tx(.046,.816,'Gallaorol, Uzbekistan   /   Retrospective audit of 879 scored records   /   213 deaths',13)
-for i,(x,v,l,subtxt,c) in enumerate([(.046,'24.23%','Observed mortality','213 of 879 records',O),(.373,'16.08%','Mean predicted risk','141.31 expected deaths',T),(.689,'8.16 pp','Observed − predicted','95% CI  5.59 to 10.71 pp',D)]):
- tx(x,.635,v,30,c,'bold');tx(x,.53,l,14,D,'bold');tx(x,.454,subtxt,12)
-tx(.046,.312,'Vital signs recorded in the final five minutes',14,D,'bold')
-tx(.046,.216,'At least one sign    867 / 879  (98.63%)',13,T,'bold');tx(.554,.216,'All five signs    265 / 879  (30.15%)',13,T,'bold')
-tx(.046,.084,'Stored scores underestimated mortality. Independent prospective testing is needed before clinical use.',11.8)
-save('GA')
-

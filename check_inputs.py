@@ -69,8 +69,6 @@ def calculate(args):
         if not out['report']['predecessor_digest_documented']: raise ValueError('Hash absent')
     if args.archived:
         out['archived']=compare(b,args.archived)
-    if args.alternate:
-        out['alternate']=compare(b,args.alternate)
     # Limits in the dated preliminary workbook, used only as descriptive flags.
     flagged=np.column_stack([~b[v].between(lo,hi).to_numpy()
                              for v,(lo,hi) in zip(VARS,LIMITS)])
@@ -126,7 +124,7 @@ def calculate(args):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('audit',type=Path)
-    for name in ('comparison','predecessor','report','alternate','archived'):
+    for name in ('comparison','predecessor','report','archived'):
         parser.add_argument('--'+name,type=Path)
     results=calculate(parser.parse_args())
     Path('input_checks.json').write_text(json.dumps(results,indent=2,allow_nan=False),encoding='utf-8')

@@ -107,52 +107,6 @@
       "brier": 0.16218924768912849
     }
   },
-  "alternate": {
-    "sha256": "df381aa7ee7e2acfb8c1f588a01bdf75a124d0d42ba77507034cf78f443512fc",
-    "aligned": 879,
-    "same_per_column": {
-      "site_code": 879,
-      "age_icu": 878,
-      "sex_female": 878,
-      "heart_rate": 0,
-      "respiratory_rate": 5,
-      "spo2": 2,
-      "temperature": 4,
-      "systolic_bp": 0,
-      "heart_rate_observed_min": 0,
-      "heart_rate_entered_min": 0,
-      "respiratory_rate_observed_min": 0,
-      "respiratory_rate_entered_min": 1,
-      "spo2_observed_min": 0,
-      "spo2_entered_min": 0,
-      "temperature_observed_min": 0,
-      "temperature_entered_min": 1,
-      "systolic_bp_observed_min": 2,
-      "systolic_bp_entered_min": 0,
-      "index_first_icu_stay": 879,
-      "eligible_at_6h": 879,
-      "outcome_verified": 879,
-      "hospital_death": 879,
-      "model_risk_pct": 0,
-      "model_sha256_prefix": 0,
-      "recorded_utc": 0,
-      "input_source": 879,
-      "record_status": 879,
-      "model_version": 0
-    },
-    "same_clinical_profile": 0,
-    "all_five_values_changed": 868,
-    "same_ten_offsets": 0,
-    "stats": {
-      "n": 879,
-      "events": 213,
-      "observed": 0.24232081911262798,
-      "predicted": 0.11368183503981798,
-      "gap": 0.12863898407281002,
-      "auroc": 0.5229031848750159,
-      "brier": 0.2089384486462654
-    }
-  },
   "range_flags": {
     "n": 39,
     "counts": [

@@ -83,3 +83,14 @@ print('PASS | Timing, range and revised-record exclusions, common intervals and 
 print('PASS | 879 scored records, 213 deaths, 56 revised profiles, 57 updated scores')
 print('Mean risk %.5f%% | gap %.5f pp | AUROC %.5f | AP %.5f | Brier %.5f' %
       (100*E['mean_risk'],100*E['gap'],E['auroc'],E['ap'],E['brier']))
+
+# Additional recency checks
+R=json.loads(Path('recency_audit.json').read_text())
+eq(R['gap_pp'],100*E['gap'])
+assert R['bp']['n']==sum(R['bp']['bins'])==472
+assert sum(R['bp']['bins'][-2:])==R['bp']['over30']==150
+assert R['bp']['bins'][-1]==61
+assert [sum(x[k] for x in R['sites']) for k in ('n','deaths','any','all','bp_only')]==[879,213,867,265,472]
+assert [x['all'] for x in R['windows']]==[265,235,179]
+assert [round(v,2) for v in R['contrast5']['ci']]==[-3.73,7.30]
+print('Two-hospital recency and bootstrap checks passed.')

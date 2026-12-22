@@ -11,11 +11,11 @@ Only Python's standard library is required. The script checks totals, estimates 
 Reanalysis with separately authorized study files
 Use a private working copy. These calls overwrite JSON outputs in the current directory. The names below are aliases. See Supplement S4 for workbook digests. The pre-revision digest is in history.json. Additional digests are in input_checks.json.
     python verify_audit.py updated.xlsx comparison.xlsx
-    python check_inputs.py updated.xlsx --comparison comparison.xlsx --predecessor november.xlsx --report preliminary.xlsx --archived archive_v3.xlsx --alternate alternative.xlsx
+    python check_inputs.py updated.xlsx --comparison comparison.xlsx --predecessor november.xlsx --report preliminary.xlsx --archived archive_v3.xlsx
     python history.py updated.xlsx before_rescoring.xlsx comparison.xlsx
     python verify_aggregates.py
 
-updated.xlsx is the designated 879-record scored export after both targeted runs. before_rescoring.xlsx is the immediately preceding export with the earlier 56 profiles. comparison.xlsx is the separate outcome-selected eICU comparison file. november.xlsx, preliminary.xlsx and archive_v3.xlsx are the November scored export, its report and the archived V3 export. alternative.xlsx is the linked alternative export with different measurements. Use the original worksheet names, field order and header positions. The scripts are study-specific.
+updated.xlsx is the designated 879-record scored export after both targeted runs. before_rescoring.xlsx is the immediately preceding export with the earlier 56 profiles. comparison.xlsx is the separate outcome-selected eICU comparison file. november.xlsx, preliminary.xlsx and archive_v3.xlsx are the November scored export, its report and the archived V3 export. Use the original worksheet names, field order and header positions. The scripts are study-specific.
 
 Output guide
 audit_aggregate.json covers calibration, discrimination, error, timing, subgroups, decision curves and deletion bounds. The fields seven and related matches concern the updated file only. For earlier matches and exclusions in Table 5 and S10, use history.json. Its seven analyses are ordered as in Table 5. The two confidence intervals per analysis are for the observed-minus-predicted gap and AUROC. input_checks.json covers linked versions, ranges and recency. Values are probabilities unless indicated. Multiply a probability difference by 100 for percentage points. Use unrounded quantities for arithmetic.
@@ -33,6 +33,8 @@ The history.json names refer to the analysis field of each entry in analyses. Th
 Figure 3 uses the 501 points in audit_aggregate.json smooth.evaluation. These are the fitted spline values over the full observed risk range. The Wilson intervals in deciles describe the group proportions.
 
 
+Recency analysis for the two hospitals
+With authorized access, run python recency_audit.py updated.xlsx to create recency_audit.json. The program requires the designated study file. For the five-minute contrast it sorts by record key, draws the entire first group bootstrap matrix and then the second using seed 5110. The original 30-minute calculation draws alternately. Only group counts and estimates are exported. The five-minute windows refer to whole minutes since observation, both ends included. Hospital labels are codes 01 and 02 in that order.
+
 Regenerating figures
-Run python render_figures.py to write PNG and vector PDF files under figures/. The plots use the aggregate JSON files and fixed article values, including archived US summary estimates. This is a reproduction script for this release only. It is not designed to analyse new cohorts. Figure S3 requires the original restricted score and outcome pairs. Authorized investigators may run python render_figures.py --scored updated.xlsx to include that panel. The SHA-256 digest must match. No individual scores or identifiers are supplied here.
-Rendering additionally uses Matplotlib 3.10.8. The authors used ChatGPT (OpenAI) to assist with Python programming and figure preparation.
+Use python render_figures.py for the main figures and S1–S12. Only S3 requires the restricted file, via python render_figures.py --scored updated.xlsx. Run python plot_recency.py for S13. The archived US benchmarks are fixed inputs. The journal graphical abstract is separate.

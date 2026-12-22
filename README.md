@@ -21,9 +21,10 @@ Use a separate Python environment for the plotting dependencies.
 ```sh
 python -m pip install -r requirements.txt
 python render_figures.py
+python plot_recency.py
 ```
 
-The script writes PNG and PDF files under `figures/`. It generates the graphical abstract, four main figures and eleven supplementary figures. Figure S3 requires individual scores and outcomes and is skipped by default.
+The script writes PNG and PDF files under `figures/`. It generates four main figures and twelve supplementary figures. Figure S3 requires individual scores and outcomes and is skipped by default.
 
 ## Files
 
@@ -37,9 +38,11 @@ The script writes PNG and PDF files under `figures/`. It generates the graphical
 | [history.json](history.json) | Changes across exports and analyses of the 56 revised records and 57 recalculated scores |
 | [input_checks.json](input_checks.json) | Range checks, measurement recency and comparisons across exports |
 | [README.txt](README.txt) | Original analysis instructions, table crosswalk, software versions and restricted reanalysis steps |
-| [verify_aggregates.py](verify_aggregates.py) | Internal consistency checks using the three aggregate files |
+| [verify_aggregates.py](verify_aggregates.py) | Internal consistency checks using the four aggregate files |
 | [render_figures.py](render_figures.py) | Figure rendering from aggregate results and archived benchmarks |
 | [verify_audit.py](verify_audit.py), [check_inputs.py](check_inputs.py), [history.py](history.py) | Study-specific programs for authorized reanalysis with restricted workbooks |
+
+See `recency_audit.py` and `recency_audit.json` for the two-hospital analysis, systolic pressure age and five-minute bootstrap contrast. See `plot_recency.py` for Figure S13.
 
 ## Data access
 
