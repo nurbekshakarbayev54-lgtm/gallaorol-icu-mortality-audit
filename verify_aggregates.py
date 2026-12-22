@@ -94,3 +94,23 @@ assert [sum(x[k] for x in R['sites']) for k in ('n','deaths','any','all','bp_onl
 assert [x['all'] for x in R['windows']]==[265,235,179]
 assert [round(v,2) for v in R['contrast5']['ci']]==[-3.73,7.30]
 print('Two-hospital recency and bootstrap checks passed.')
+
+# Hospital-specific aggregates in Tables S21-S22 and Figure 5
+sites=read('hospital_analysis')
+assert len(sites)==2
+for i,site in enumerate(sites):
+    assert site['code']==f'GALLAOROL_0{i+1}'
+    for k in ('n','deaths'):
+        assert site[k]==R['sites'][i][k]
+    assert site['draws']==5000 and site['seed']==6101+i
+    assert len(site['groups'])==5
+    assert sum(g['events'] for g in site['groups'])==site['deaths']
+    assert sum(g['n'] for g in site['groups'])==site['n']
+    eq(sum(g['n']*g['mean'] for g in site['groups']),site['expected'])
+    eq(site['gap'],site['deaths']/site['n']-site['mean'])
+    eq(site['estimates']['observed_expected'][0],site['deaths']/site['expected'])
+    assert all(lo<=v<=hi for v,lo,hi in site['estimates'].values())
+    assert all(a<=b<=c for a,b,c in site['quartiles'].values())
+    assert round(site['estimates']['slope'][0],3)==[.876,.713][i]
+eq(sum(h['expected'] for h in sites),E['expected'])
+print('PASS | Hospital calibration and grouped outcomes')

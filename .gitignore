@@ -18,3 +18,7 @@
 !/recency_audit.py
 !/recency_audit.json
 !/plot_recency.py
+
+!/hospital_analysis.py
+!/hospital_analysis.json
+!/plot_hospitals.py

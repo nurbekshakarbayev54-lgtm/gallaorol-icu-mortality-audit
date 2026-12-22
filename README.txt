@@ -36,5 +36,8 @@ Figure 3 uses the 501 points in audit_aggregate.json smooth.evaluation. These ar
 Recency analysis for the two hospitals
 With authorized access, run python recency_audit.py updated.xlsx to create recency_audit.json. The program requires the designated study file. For the five-minute contrast it sorts by record key, draws the entire first group bootstrap matrix and then the second using seed 5110. The original 30-minute calculation draws alternately. Only group counts and estimates are exported. The five-minute windows refer to whole minutes since observation, both ends included. Hospital labels are codes 01 and 02 in that order.
 
+Hospital profiles and calibration (Tables S21 and S22)
+With separate authorization, run python hospital_analysis.py updated.xlsx on the final V1 file. Each hospital is sorted by record key and resampled 5,000 times (6101 and 6102). Estimates are followed by 2.5th and 97.5th percentiles. The logistic fits describe the fixed scores. No predictions are changed. The script writes hospital_analysis.json. Group totals provide the points in Figure 5. The scripts use NumPy percentiles with linear interpolation.
+
 Regenerating figures
-Use python render_figures.py for the main figures and S1–S12. Only S3 requires the restricted file, via python render_figures.py --scored updated.xlsx. Run python plot_recency.py for S13. The archived US benchmarks are fixed inputs. The journal graphical abstract is separate.
+Use python render_figures.py for Figures 1–4 and S1–S12. Only S3 requires the restricted file, via python render_figures.py --scored updated.xlsx. Run python plot_recency.py for S13. Run python plot_hospitals.py for Figure 5. The archived US benchmarks are fixed inputs. The journal graphical abstract is separate.

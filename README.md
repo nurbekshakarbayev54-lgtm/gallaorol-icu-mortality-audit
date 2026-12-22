@@ -22,15 +22,16 @@ Use a separate Python environment for the plotting dependencies.
 python -m pip install -r requirements.txt
 python render_figures.py
 python plot_recency.py
+python plot_hospitals.py
 ```
 
-The script writes PNG and PDF files under `figures/`. It generates four main figures and twelve supplementary figures. Figure S3 requires individual scores and outcomes and is skipped by default.
+The plotting scripts write to `figures/`. They generate five main figures and twelve supplementary figures. Figure S3 requires individual scores and outcomes and is skipped by default.
 
 ## Files
 
 [ICU_Aggregate_Data.xlsx](ICU_Aggregate_Data.xlsx) presents cohort estimates, risk groups, measurement recency, subgroups and sensitivity analyses. The workbook contains aggregate results only. The Python scripts read the JSON files directly.
 
-[ICU_Aggregate_Analysis.zip](ICU_Aggregate_Analysis.zip) is the original nine-file analysis archive referenced in the manuscript. The same nine files are available individually below.
+[ICU_Aggregate_Analysis.zip](ICU_Aggregate_Analysis.zip) is the analysis archive. Its scripts, instructions and aggregate results are also available individually.
 
 | File | Contents |
 | --- | --- |
@@ -38,11 +39,16 @@ The script writes PNG and PDF files under `figures/`. It generates four main fig
 | [history.json](history.json) | Changes across exports and analyses of the 56 revised records and 57 recalculated scores |
 | [input_checks.json](input_checks.json) | Range checks, measurement recency and comparisons across exports |
 | [README.txt](README.txt) | Original analysis instructions, table crosswalk, software versions and restricted reanalysis steps |
-| [verify_aggregates.py](verify_aggregates.py) | Internal consistency checks using the four aggregate files |
+| [verify_aggregates.py](verify_aggregates.py) | Internal consistency checks using five aggregate files |
 | [render_figures.py](render_figures.py) | Figure rendering from aggregate results and archived benchmarks |
 | [verify_audit.py](verify_audit.py), [check_inputs.py](check_inputs.py), [history.py](history.py) | Study-specific programs for authorized reanalysis with restricted workbooks |
 
 See `recency_audit.py` and `recency_audit.json` for the two-hospital analysis, systolic pressure age and five-minute bootstrap contrast. See `plot_recency.py` for Figure S13.
+
+## Calibration by hospital
+Collection ran from 19 May 2025 through 16 November 2026. Hospital 01 was G‘allaorol tuman markaziy shifoxonasi (310 stays). Hospital 02 was G‘allaorol tumani tibbiyot birlashmasi (569 stays).
+
+See `hospital_analysis.json` for Tables S21 and S22. The four calibration measures use the order estimate, lower limit, upper limit. Quartiles are ordered 25th, 50th, 75th. Run `python plot_hospitals.py` to reproduce Figure 5. For a separately authorized local reanalysis see `hospital_analysis.py` and `README.txt`.
 
 ## Data access
 
