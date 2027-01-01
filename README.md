@@ -1,57 +1,41 @@
-# ICU mortality prediction at six hours in Gallaorol, Uzbekistan
+# Blood pressure timing and ICU mortality risk review at six hours
 
-Analysis files for *In-hospital mortality prediction at ICU hour six: a retrospective audit of calibration and vital sign recency in Gallaorol, Uzbekistan*.
+Analysis for *Timing of systolic blood pressure measurements and mortality risk review six hours after intensive care admission in Uzbekistan and Kazakhstan*.
 
-The audit covers 879 stored risk scores and 213 in-hospital deaths. Observed mortality exceeded mean predicted risk by 8.16 percentage points. The three US test cohorts provide historical benchmarks. These results describe a retrospective audit and do not establish clinical utility.
+We examined how the age of the last systolic blood pressure reading changed which ICU stays qualified for review. The analysis used stored risk estimates from three hospitals. We included 1,842 adult stays with known hospital outcomes. Another 220 adults in Almaty had unknown outcomes and were excluded.
 
-## Verify the aggregate results
+[Download the aggregate Excel workbook](ICU_Aggregate_Data.xlsx) · [Download the analysis ZIP](ICU_Aggregate_Analysis.zip) · [Read the methods and file guide](analysis/README.md)
 
-Run from the repository root with Python 3.12. The verification script uses the standard library only.
+## What changed when the time window widened?
+
+We required estimated risk of at least 20% and four other vital signs measured within five minutes. The three numbers in each series correspond to maximum blood pressure reading ages of **5, 15 and 30 minutes**, respectively.
+
+| Setting | Stays | Hospital deaths | Eligible for review | Fixed reviews | Deaths on fixed lists |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gallaorol, Uzbekistan (two hospitals) | 879 | 213 | 55 / 104 / 126 | 55 | 34 / 35 / 38 |
+| Almaty, Kazakhstan (one hospital) | 963 | 565 | 540 / 628 / 628 | 540 | 370 / 421 / 421 |
+
+For fixed lists, we kept each hospital’s monthly review count at the five-minute level and selected the eligible stays with the highest stored risks. The share of all hospital deaths represented on these lists changed by 1.88 percentage points in Gallaorol (95% CI −1.43 to 3.94) and 9.03 points in Almaty (6.49 to 11.25) from five to 30 minutes. The retrospective comparisons measure selection. They cannot establish whether review would change treatment or survival.
+
+## Verify the aggregate results and reproduce the figures
+
+From the repository root, use Python 3.12 in a fresh environment. If you downloaded the analysis ZIP, start inside the extracted directory and skip the first line.
 
 ```sh
-python verify_aggregates.py
-```
-
-Expected results include mean risk 16.07671%, observed minus predicted mortality 8.15537 percentage points and AUROC 0.74910. The checks cover arithmetic consistency, including the analyses excluding revised records. They cannot establish the accuracy of the source charts or reproduce individual predictions.
-
-## Recreate the figures
-
-Use a separate Python environment for the plotting dependencies.
-
-```sh
+cd analysis
+python verify.py
 python -m pip install -r requirements.txt
-python render_figures.py
-python plot_recency.py
-python plot_hospitals.py
+python figures.py
+python monthly_plot.py
+python switch_plot.py
 ```
 
-The plotting scripts write to `figures/`. They generate five main figures and twelve supplementary figures. Figure S3 requires individual scores and outcomes and is skipped by default.
+The first check uses the Python standard library. The plotting scripts produce four main figures, four supplementary figures and a graphical abstract under `Figures/`. The [workbook](ICU_Aggregate_Data.xlsx) summarizes results by hospital, review capacity, month and workload limit. Its totals use the combined Gallaorol row once.
 
-## Files
+## Data access and earlier results
 
-[ICU_Aggregate_Data.xlsx](ICU_Aggregate_Data.xlsx) presents cohort estimates, risk groups, measurement recency, subgroups and sensitivity analyses. The workbook contains aggregate results only. The Python scripts read the JSON files directly.
+Only analysis code and aggregate results are shared. Individual records, signed consent forms, model weights and US clinical extracts are excluded. Independent reproduction of the original risk scores requires separate access to the original model. The scripts do not provide a tool for patient care.
 
-[ICU_Aggregate_Analysis.zip](ICU_Aggregate_Analysis.zip) is the analysis archive. Its scripts, instructions and aggregate results are also available individually.
+The [earlier two-hospital audit](https://github.com/nurbekshakarbayev54-lgtm/gallaorol-icu-mortality-audit/tree/397f1ffffdc890f41c448c071f426e70f5946d3e) used 879 Gallaorol stays. Those stays are included in this analysis. Do not combine the two releases as independent samples.
 
-| File | Contents |
-| --- | --- |
-| [audit_aggregate.json](audit_aggregate.json) | Performance, calibration, timing, risk groups and decision curves |
-| [history.json](history.json) | Changes across exports and analyses of the 56 revised records and 57 recalculated scores |
-| [input_checks.json](input_checks.json) | Range checks, measurement recency and comparisons across exports |
-| [README.txt](README.txt) | Original analysis instructions, table crosswalk, software versions and restricted reanalysis steps |
-| [verify_aggregates.py](verify_aggregates.py) | Internal consistency checks using five aggregate files |
-| [render_figures.py](render_figures.py) | Figure rendering from aggregate results and archived benchmarks |
-| [verify_audit.py](verify_audit.py), [check_inputs.py](check_inputs.py), [history.py](history.py) | Study-specific programs for authorized reanalysis with restricted workbooks |
-
-See `recency_audit.py` and `recency_audit.json` for the two-hospital analysis, systolic pressure age and five-minute bootstrap contrast. See `plot_recency.py` for Figure S13.
-
-## Calibration by hospital
-Collection ran from 19 May 2025 through 16 November 2026. Hospital 01 was G‘allaorol tuman markaziy shifoxonasi (310 stays). Hospital 02 was G‘allaorol tumani tibbiyot birlashmasi (569 stays).
-
-See `hospital_analysis.json` for Tables S21 and S22. The four calibration measures use the order estimate, lower limit, upper limit. Quartiles are ordered 25th, 50th, 75th. Run `python plot_hospitals.py` to reproduce Figure 5. For a separately authorized local reanalysis see `hospital_analysis.py` and `README.txt`.
-
-## Data access
-
-Keep the original clinical records, linkage keys, model files and MIMIC-IV or eICU-CRD extracts outside this repository. Access to restricted data requires separate authorization. Run any record-level reanalysis in a private working directory because those scripts overwrite the aggregate outputs.
-
-The authors used ChatGPT (OpenAI) to assist with statistical programming and figure preparation.
+ChatGPT assisted with statistical programming and figure preparation.
